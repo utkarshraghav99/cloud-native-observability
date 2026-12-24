@@ -13,8 +13,8 @@ jobs:
       - run: docker compose run --rm --entrypoint promtool prometheus check config /etc/prometheus/prometheus.yml
       - run: |
           docker compose up -d --build
-          curl -fsS --retry 15 --retry-connrefused http://localhost:8080/quote
-          curl -fsS --retry 15 --retry-connrefused http://localhost:3000/api/health
+          curl -fsS --retry 15 --retry-all-errors --retry-delay 2 http://localhost:8080/quote
+          curl -fsS --retry 15 --retry-all-errors --retry-delay 2 http://localhost:3000/api/health
           sleep 15
           curl -fsSG http://localhost:9090/api/v1/query --data-urlencode 'query=up{job="quotes"}' | jq -e '.data.result[0].value[1]=="1"'
       - if: always()
