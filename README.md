@@ -1,4 +1,22 @@
-# Cloud native observability
+# Cloud-native observability
+
+[![Verify](https://github.com/utkarshraghav99/cloud-native-observability/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/utkarshraghav99/cloud-native-observability/actions/workflows/verify.yml)  ·  [Utkarsh Raghav · DevOps portfolio](https://github.com/utkarshraghav99/aws-to-gcp-kubernetes-migration/blob/main/PORTFOLIO.md)
+
+**Distinguish a reachable API returning errors from a service that has stopped responding.**
+
+[Prometheus alert rules](rules.yml) · [Workflow](.github/workflows/verify.yml) · [Verified run](https://github.com/utkarshraghav99/cloud-native-observability/actions/runs/51507094541)
+
+```mermaid
+flowchart TD
+A[Quote API] -->|Metrics| B[Prometheus]
+B --> C[Grafana dashboard]
+B --> D{Alert condition}
+D -->|Scrape failed| E[QuoteApiDown]
+D -->|Errors increased| F[QuoteFailures]
+```
+
+**Test coverage** — Docker Compose starts the API, Prometheus and Grafana. CI checks the quote, Grafana health and the Prometheus target.
+
 Can a service be reachable while returning errors? This lab separates scrape availability from application failures. A Python quote API exposes counters. Prometheus samples every five seconds and evaluates two alerts. Grafana loads a three-panel dashboard automatically.
 
 ## Run the incident drill
