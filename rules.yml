@@ -1,0 +1,9 @@
+groups:
+  - name: availability
+    rules:
+      - alert: QuoteApiDown
+        expr: up{job="quotes"} == 0
+        for: 20s
+      - alert: QuoteFailures
+        expr: increase(failures_total[1m]) >= 1
+        for: 5s
